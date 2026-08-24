@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/competitor-canvas-mark.svg" width="88" alt="Competitor Canvas logo" />
   <h1>Competitor Canvas</h1>
-  <p><strong>把散落在官网、视频和文档里的竞品界面，变成可追溯、可缩放、可复核的研究画板。</strong></p>
+  <p><strong>自动调研竞品交互页面，并拼贴成figma画板自由查看</strong></p>
   <p>Evidence-bounded competitor UI research for Codex.</p>
 
   <p>
@@ -12,9 +12,15 @@
   </p>
 </div>
 
-![Competitor Canvas bank marketing research example](docs/bank-marketing-canvas-example.jpg)
+![Competitor Canvas page detail example](docs/bank-marketing-canvas-example.jpg)
 
-> 上图是一次真实使用案例：围绕银行营销策略模拟产品，整理了 **10 个产品、72 张公开界面、55 个流程节点**。画板可以离线打开，支持平移、缩放、企业介绍、页面详情、流程跳转和高清原图切换。
+<p align="center"><sub>页面详情视图</sub></p>
+
+![Competitor Canvas global canvas overview](docs/bank-marketing-canvas-overview.png)
+
+<p align="center"><sub>无侧边栏的全局画板视图</sub></p>
+
+> 以上两张图来自一次真实使用案例：围绕银行营销策略模拟产品，整理了 **10 个产品、72 张公开界面、55 个流程节点**。画板可以离线打开，支持平移、缩放、企业介绍、页面详情、流程跳转和高清原图切换。
 
 ## 它解决什么问题
 
@@ -91,7 +97,8 @@ competitor-canvas/
 ├── LICENSE
 ├── docs/
 │   ├── competitor-canvas-mark.svg
-│   └── bank-marketing-canvas-example.jpg
+│   ├── bank-marketing-canvas-example.jpg
+│   └── bank-marketing-canvas-overview.png
 └── skills/
     └── competitor-canvas/
         ├── SKILL.md
