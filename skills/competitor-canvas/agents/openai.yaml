@@ -1,0 +1,4 @@
+interface:
+  display_name: "Competitor Canvas"
+  short_description: "系统调研公开竞品界面并生成可缩放、可追溯的流程证据画板"
+  default_prompt: "Use $competitor-canvas to research public competitor product screens, reconstruct evidence-bounded flows, and build a source-traceable zoomable HTML canvas."
