@@ -46,6 +46,7 @@ Default to a quiet, canvas-first composition:
 - no persistent top bar;
 - no generic search, filters, zoom buttons, scale percentage, or numbered process chips;
 - product directory, canvas, minimap, and one reusable detail drawer;
+- collapsible directory and inspector columns that return their full width to the canvas;
 - natural-language explanations with only a few meaningful product-category labels.
 
 Add navigation or filters only when the user asks or the content scale makes them necessary, and derive semantics from the current research rather than a previous project's workflow.
@@ -87,6 +88,18 @@ Do not add a bottom action cluster or duplicate links for original, homepage, ev
 
 Use a single `×` close glyph or a sufficiently wide label. It must never wrap vertically.
 
+## Panel-state contract
+
+- On desktop, the left directory has an icon-only collapse control. Once collapsed, remove its grid column and show a 44 px hamburger/sidebar icon on the canvas to restore it.
+- Closing the right inspector removes the entire inspector column. Never leave a blank panel shell or fixed-width gutter after the close action.
+- When CSS Grid powers the shell, explicitly pin the canvas viewport to the middle column. Hiding a sibling must not let grid auto-placement move the viewport into a zero-width collapsed column. Override that placement to column 1 in the single-column narrow layout.
+- Opening a company or page restores the inspector automatically. The selected object and deep link remain valid only while the inspector content is active.
+- On narrow screens, keep both panels as overlays. The scrim and Escape close the active overlay; they must not strand an invisible panel above the canvas.
+- Keep desktop collapsed state and narrow overlay state separate, for example `sidebar-collapsed` / `inspector-collapsed` versus `nav-open` / `inspector-open`.
+- After every transition, update `aria-hidden` and `aria-expanded`, and verify that the canvas viewport's computed width changes on desktop.
+
+Each screenshot card uses an icon-only four-corner fullscreen control with a specific accessible label such as `全屏查看 <product>, <page>`. Do not render a visible `放大` text button.
+
 ## Flow diagram behavior
 
 - Show a compact strip above each screenshot row.
@@ -115,6 +128,8 @@ Use a single `×` close glyph or a sufficiently wide label. It must never wrap v
 - Every supported flow node reaches the intended page.
 - Hash links restore intended page or company.
 - Desktop and narrow controls remain usable.
+- Desktop left and right panels each close and reopen correctly; closing either panel increases the canvas viewport width and leaves no empty rail.
+- Screenshot cards use the fullscreen icon, have an accessible name, and contain no visible `放大` action text.
 - Each page drawer has exactly one source link below the image; each company drawer has exactly one primary product-source link and no homepage/source list.
 - Sources, status, and inference boundaries remain visible.
 - Internal-only, redacted, and distributable assets are distinguishable; no personal or customer data leaks into the board.

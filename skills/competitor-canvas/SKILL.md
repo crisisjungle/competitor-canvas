@@ -49,7 +49,9 @@ The default canvas is intentionally quieter than a dashboard:
 - adaptive images: thumbnails for overview and originals for selected or visibly enlarged cards;
 - a page detail drawer with title, original preview, one inline source link immediately below the image, purpose, flow position, evidence, and limits;
 - a company profile drawer with description, relevant product/users, research relevance, boundary, flow entry, and one primary product-source link;
+- genuinely collapsible left directory and right inspector: closing either panel releases its layout width, while a clear icon restores the directory;
 - a visible per-product flow strip plus expanded flow diagram with nodes that jump to screenshots;
+- an icon-only fullscreen action on each screenshot card with an accessible label; do not use a visible `放大` text button;
 - a high-resolution lightbox and disclosure when the public original is low resolution;
 - keyboard, narrow-screen, touch-target, reduced-motion, and accessible-name support.
 
@@ -63,9 +65,9 @@ Escape all source-derived text before inserting it into HTML. External links use
 
 1. Validate counts, unique IDs, paths, source links, current/historical labels, and broken images.
 2. Parse JavaScript and inspect the browser console.
-3. Test pan, wheel/pinch zoom, minimap, company profile, page details, flow nodes, deep links, and lightbox.
+3. Test pan, wheel/pinch zoom, minimap, company profile, page details, flow nodes, deep links, lightbox, and both panel collapse/reopen paths.
 4. At 100%, 200%, and maximum zoom, confirm visible cards switch to original assets instead of scaling thumbnails.
-5. Check desktop and narrow viewports. Close controls must not wrap; the single source link must remain reachable.
+5. Check desktop and narrow viewports. Closing a desktop panel must expand the canvas instead of leaving an empty rail; close controls must not wrap, the directory must be recoverable, and the single source link must remain reachable.
 6. Update the repository module document with capabilities, evidence rules, asset locations, validation, and limitations.
 
 For more than 20 screens, maintain a machine-readable manifest or deterministic embedded data block and validate it against assets and the evidence ledger. Do not silently overwrite dated originals; record source locators, capture dates, and checksums when reproducibility matters.
